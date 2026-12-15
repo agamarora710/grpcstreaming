@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"log"
+	"time"
 
 	pb "client/proto/gen"
 
@@ -41,5 +42,22 @@ func main() {
 		}
 		log.Println("Fibonacci number: ", resp.GetNumber())
 	}
+	//-------------------------------------------
 
+	stream1, err := calcClient.SendNumbers(ctx)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	for num := range 9 {
+		err = stream1.Send(&pb.NumberRequest{Number: int32(num)})
+		if err != nil {
+			log.Fatalln(err)
+		}
+		time.Sleep(time.Second)
+	}
+	res, err := stream1.CloseAndRecv()
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Println("Response after stream", res.Sum)
 }

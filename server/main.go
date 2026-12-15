@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"log"
 	"net"
 	genpb "server/proto/gen"
@@ -29,6 +30,24 @@ func (s *server) GenerateFibonacci(req *pb.FibonacciRequest, stream pb.Calculato
 		time.Sleep(time.Second)
 	}
 	return nil
+}
+func (s *server) SendNumbers(stream pb.Calculator_SendNumbersServer) error {
+	var sum int32
+	for {
+
+		req, err := stream.Recv()
+		if err == io.EOF {
+			return stream.SendAndClose(&pb.NumberResponse{Sum: sum})
+		}
+
+		if err != nil {
+			return err
+		}
+		log.Println(req.GetNumber())
+
+		sum += req.GetNumber()
+	}
+
 }
 func main() {
 	addr := ":50051"

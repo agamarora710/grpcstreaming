@@ -6,8 +6,16 @@ option go_package = "proto/gen;genpb";
 
 service Calculator{
     rpc GenerateFibonacci(FibonacciRequest) returns (stream FibonacciResponse);
+    rpc SendNumbers(stream NumberRequest) returns (NumberResponse);
 }
 
+
+message NumberRequest {
+    int32 Number = 1;
+}
+message NumberResponse {
+  int32 sum = 1;
+}
 message FibonacciRequest{
     int32 N = 1;
 }
