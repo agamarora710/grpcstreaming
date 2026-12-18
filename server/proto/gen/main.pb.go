@@ -21,6 +21,50 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ChatMessage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatMessage) Reset() {
+	*x = ChatMessage{}
+	mi := &file_main_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatMessage) ProtoMessage() {}
+
+func (x *ChatMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_main_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatMessage.ProtoReflect.Descriptor instead.
+func (*ChatMessage) Descriptor() ([]byte, []int) {
+	return file_main_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ChatMessage) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 type NumberRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Number        int32                  `protobuf:"varint,1,opt,name=Number,proto3" json:"Number,omitempty"`
@@ -30,7 +74,7 @@ type NumberRequest struct {
 
 func (x *NumberRequest) Reset() {
 	*x = NumberRequest{}
-	mi := &file_main_proto_msgTypes[0]
+	mi := &file_main_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +86,7 @@ func (x *NumberRequest) String() string {
 func (*NumberRequest) ProtoMessage() {}
 
 func (x *NumberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_main_proto_msgTypes[0]
+	mi := &file_main_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +99,7 @@ func (x *NumberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NumberRequest.ProtoReflect.Descriptor instead.
 func (*NumberRequest) Descriptor() ([]byte, []int) {
-	return file_main_proto_rawDescGZIP(), []int{0}
+	return file_main_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *NumberRequest) GetNumber() int32 {
@@ -74,7 +118,7 @@ type NumberResponse struct {
 
 func (x *NumberResponse) Reset() {
 	*x = NumberResponse{}
-	mi := &file_main_proto_msgTypes[1]
+	mi := &file_main_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +130,7 @@ func (x *NumberResponse) String() string {
 func (*NumberResponse) ProtoMessage() {}
 
 func (x *NumberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_main_proto_msgTypes[1]
+	mi := &file_main_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +143,7 @@ func (x *NumberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NumberResponse.ProtoReflect.Descriptor instead.
 func (*NumberResponse) Descriptor() ([]byte, []int) {
-	return file_main_proto_rawDescGZIP(), []int{1}
+	return file_main_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *NumberResponse) GetSum() int32 {
@@ -118,7 +162,7 @@ type FibonacciRequest struct {
 
 func (x *FibonacciRequest) Reset() {
 	*x = FibonacciRequest{}
-	mi := &file_main_proto_msgTypes[2]
+	mi := &file_main_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -130,7 +174,7 @@ func (x *FibonacciRequest) String() string {
 func (*FibonacciRequest) ProtoMessage() {}
 
 func (x *FibonacciRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_main_proto_msgTypes[2]
+	mi := &file_main_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -143,7 +187,7 @@ func (x *FibonacciRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FibonacciRequest.ProtoReflect.Descriptor instead.
 func (*FibonacciRequest) Descriptor() ([]byte, []int) {
-	return file_main_proto_rawDescGZIP(), []int{2}
+	return file_main_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *FibonacciRequest) GetN() int32 {
@@ -162,7 +206,7 @@ type FibonacciResponse struct {
 
 func (x *FibonacciResponse) Reset() {
 	*x = FibonacciResponse{}
-	mi := &file_main_proto_msgTypes[3]
+	mi := &file_main_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -174,7 +218,7 @@ func (x *FibonacciResponse) String() string {
 func (*FibonacciResponse) ProtoMessage() {}
 
 func (x *FibonacciResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_main_proto_msgTypes[3]
+	mi := &file_main_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -187,7 +231,7 @@ func (x *FibonacciResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FibonacciResponse.ProtoReflect.Descriptor instead.
 func (*FibonacciResponse) Descriptor() ([]byte, []int) {
-	return file_main_proto_rawDescGZIP(), []int{3}
+	return file_main_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *FibonacciResponse) GetNumber() int32 {
@@ -203,6 +247,8 @@ const file_main_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
 	"main.proto\x12\x06mainpb\"'\n" +
+	"\vChatMessage\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\"'\n" +
 	"\rNumberRequest\x12\x16\n" +
 	"\x06Number\x18\x01 \x01(\x05R\x06Number\"\"\n" +
 	"\x0eNumberResponse\x12\x10\n" +
@@ -210,11 +256,12 @@ const file_main_proto_rawDesc = "" +
 	"\x10FibonacciRequest\x12\f\n" +
 	"\x01N\x18\x01 \x01(\x05R\x01N\"+\n" +
 	"\x11FibonacciResponse\x12\x16\n" +
-	"\x06number\x18\x01 \x01(\x05R\x06number2\x98\x01\n" +
+	"\x06number\x18\x01 \x01(\x05R\x06number2\xd2\x01\n" +
 	"\n" +
 	"Calculator\x12J\n" +
 	"\x11GenerateFibonacci\x12\x18.mainpb.FibonacciRequest\x1a\x19.mainpb.FibonacciResponse0\x01\x12>\n" +
-	"\vSendNumbers\x12\x15.mainpb.NumberRequest\x1a\x16.mainpb.NumberResponse(\x01B\x11Z\x0fproto/gen;genpbb\x06proto3"
+	"\vSendNumbers\x12\x15.mainpb.NumberRequest\x1a\x16.mainpb.NumberResponse(\x01\x128\n" +
+	"\bTransmit\x12\x13.mainpb.ChatMessage\x1a\x13.mainpb.ChatMessage(\x010\x01B\x11Z\x0fproto/gen;genpbb\x06proto3"
 
 var (
 	file_main_proto_rawDescOnce sync.Once
@@ -228,20 +275,23 @@ func file_main_proto_rawDescGZIP() []byte {
 	return file_main_proto_rawDescData
 }
 
-var file_main_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_main_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_main_proto_goTypes = []any{
-	(*NumberRequest)(nil),     // 0: mainpb.NumberRequest
-	(*NumberResponse)(nil),    // 1: mainpb.NumberResponse
-	(*FibonacciRequest)(nil),  // 2: mainpb.FibonacciRequest
-	(*FibonacciResponse)(nil), // 3: mainpb.FibonacciResponse
+	(*ChatMessage)(nil),       // 0: mainpb.ChatMessage
+	(*NumberRequest)(nil),     // 1: mainpb.NumberRequest
+	(*NumberResponse)(nil),    // 2: mainpb.NumberResponse
+	(*FibonacciRequest)(nil),  // 3: mainpb.FibonacciRequest
+	(*FibonacciResponse)(nil), // 4: mainpb.FibonacciResponse
 }
 var file_main_proto_depIdxs = []int32{
-	2, // 0: mainpb.Calculator.GenerateFibonacci:input_type -> mainpb.FibonacciRequest
-	0, // 1: mainpb.Calculator.SendNumbers:input_type -> mainpb.NumberRequest
-	3, // 2: mainpb.Calculator.GenerateFibonacci:output_type -> mainpb.FibonacciResponse
-	1, // 3: mainpb.Calculator.SendNumbers:output_type -> mainpb.NumberResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	3, // 0: mainpb.Calculator.GenerateFibonacci:input_type -> mainpb.FibonacciRequest
+	1, // 1: mainpb.Calculator.SendNumbers:input_type -> mainpb.NumberRequest
+	0, // 2: mainpb.Calculator.Transmit:input_type -> mainpb.ChatMessage
+	4, // 3: mainpb.Calculator.GenerateFibonacci:output_type -> mainpb.FibonacciResponse
+	2, // 4: mainpb.Calculator.SendNumbers:output_type -> mainpb.NumberResponse
+	0, // 5: mainpb.Calculator.Transmit:output_type -> mainpb.ChatMessage
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -258,7 +308,7 @@ func file_main_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_main_proto_rawDesc), len(file_main_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

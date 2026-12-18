@@ -49,6 +49,29 @@ func (s *server) SendNumbers(stream pb.Calculator_SendNumbersServer) error {
 	}
 
 }
+func (s *server) Transmit(stream pb.Calculator_TransmitServer) error {
+	for {
+		//recieve
+		req, err := stream.Recv()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			log.Fatalln(err)
+		}
+		log.Println("Client said ", req.GetMessage())
+
+		//send
+
+		err = stream.Send(&pb.ChatMessage{
+			Message: "Server replied : " + req.GetMessage(),
+		})
+		if err != nil {
+			log.Fatalln(err)
+		}
+	}
+
+}
 func main() {
 	addr := ":50051"
 	lis, err := net.Listen("tcp", addr)
