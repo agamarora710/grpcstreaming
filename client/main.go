@@ -10,10 +10,12 @@ import (
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/encoding/gzip"
+	"google.golang.org/grpc/metadata"
 )
 
 func main() {
-	conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()),grpc.WithDefaultCallOptions(grpc.UseCompressor(gzip.Name))
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -26,6 +28,8 @@ func main() {
 	req := &pb.FibonacciRequest{
 		N: 10,
 	}
+	md := metadata.Pairs("authorization","Bearer jkvwbvwebvhjy")
+	ctx = metadata.NewOutgoingContext(ctx,md)
 	stream, err := calcClient.GenerateFibonacci(ctx, req)
 
 	if err != nil {
